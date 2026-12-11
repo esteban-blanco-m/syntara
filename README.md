@@ -48,4 +48,4 @@ Necesita el backend corriendo para las búsquedas y la autenticación.
 
 ---
 
-Proyecto del curso de Fundamentos de Ingeniería de Software, Pontificia Universidad Javeriana.
+Proyecto del curso de Fundamentos de Software, Pontificia Universidad Javeriana.
