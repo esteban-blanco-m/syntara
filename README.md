@@ -2,23 +2,17 @@
 
 **Comparador y seguimiento de precios para compradores y distribuidores**
 
-Syntara permite buscar productos, comparar precios entre tiendas, ver su evolución en gráficas, armar un carrito y generar reportes de competencia y de distribución. Este repositorio contiene el **frontend en Angular**; el backend y la base de datos están en repositorios del equipo.
-
-| Pieza | Repositorio |
-|-------|-------------|
-| Frontend (Angular) | este repositorio |
-| Backend (Node.js + Express) | [sophieMjs/syntara-backend](https://github.com/sophieMjs/syntara-backend) |
-| Base de datos (MongoDB) | [calderonDavid/Base-de-Datos-MongoDB-Syntara](https://github.com/calderonDavid/Base-de-Datos-MongoDB-Syntara) |
+Syntara permite buscar productos, comparar precios entre tiendas, ver su evolución en gráficas, armar un carrito y generar reportes de competencia y de distribución. Este monorepositorio reúne el frontend, el backend y los scripts de la base de datos, con el historial completo de cada parte.
 
 ## Arquitectura
 
 ```mermaid
 flowchart LR
-    U[Usuario] --> FE["Frontend<br/>Angular + Chart.js"]
-    FE -->|REST + JWT| BE["Backend<br/>Express · Controllers / Services / Repositories"]
+    U[Usuario] --> FE["frontend/<br/>Angular + Chart.js"]
+    FE -->|REST + JWT :3000| BE["backend/<br/>Express · Controllers / Services / Repositories"]
     BE --> M[(MongoDB)]
-    BE --> P[(PostgreSQL)]
     BE --> AI[OpenAI API]
+    DB["database/<br/>scripts mongosh"] -.crea colecciones.-> M
 ```
 
 ## Módulos del frontend
@@ -35,16 +29,42 @@ flowchart TB
     H --> RD[Reporte de distribuidores]
 ```
 
-Autenticación con guard e interceptor JWT (`auth.guard.ts`, `auth.interceptor.ts`) y servicios para la API y la búsqueda (`api.service.ts`, `search.service.ts`).
+## Estructura
+
+```
+syntara/
+├── frontend/   Angular: componentes, guard e interceptor JWT, servicios de API y búsqueda
+├── backend/    API REST en Express (src/: routes, controllers, services, repositories, models…)
+└── database/   Scripts para crear la base y las colecciones en MongoDB
+```
 
 ## Ejecución
 
+Requisitos: Node.js LTS, Angular CLI y MongoDB.
+
 ```bash
+# 1. Base de datos: ejecutar en mongosh los scripts de database/ (primero database_creation)
+
+# 2. Backend
+cd backend
+cp .env.example .env   # completar JWT_SECRET y OPENAI_API_KEY
 npm install
-ng serve        # http://localhost:4200
+npm start              # http://localhost:3000
+
+# 3. Frontend
+cd frontend
+npm install
+ng serve               # http://localhost:4200
 ```
 
-Necesita el backend corriendo para las búsquedas y la autenticación.
+## Equipo
+
+| Integrante | GitHub |
+|------------|--------|
+| Sophie Mejía | [@sophieMjs](https://github.com/sophieMjs) |
+| David Santiago Calderón | [@calderonDavid](https://github.com/calderonDavid) |
+| Santiago Ibáñez | [@nezsnt](https://github.com/nezsnt) |
+| Esteban Blanco | [@esteban-blanco-m](https://github.com/esteban-blanco-m) |
 
 ---
 

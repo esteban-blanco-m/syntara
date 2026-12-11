@@ -9,7 +9,7 @@ import { AuthService, User } from './auth.service';
 })
 export class ApiService {
 
-  private baseUrl = 'http://10.195.23.48:3000/api';
+  private baseUrl = 'http://localhost:3000/api';
   constructor(private http: HttpClient, private authService: AuthService) { }
 
   login(credentials: any): Observable<any> {
