@@ -1,0 +1,3 @@
+use syntara;
+db.dropDatabase();
+print('Base de datos "syntara_db" borrada (si existía).');
